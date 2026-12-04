@@ -4,12 +4,12 @@
 ![Python](https://img.shields.io/badge/python-3.8%2B-blue)
 ![PyPI](https://img.shields.io/pypi/v/leanpass.svg)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Tests](https://img.shields.io/github/actions/workflow/status/Terminay/LeanPass/summary.yml?label=tests)
-![CodeQL](https://img.shields.io/github/actions/workflow/status/Terminay/LeanPass/codeql.yml?label=CodeQL)
-![PyPI Publish](https://img.shields.io/github/actions/workflow/status/Terminay/LeanPass/publish-pypi.yml?label=PyPI%20publish)
+![Tests](https://img.shields.io/github/actions/workflow/status/tanaymetry/LeanPass/summary.yml?label=tests)
+![CodeQL](https://img.shields.io/github/actions/workflow/status/tanaymetry/LeanPass/codeql.yml?label=CodeQL)
+![PyPI Publish](https://img.shields.io/github/actions/workflow/status/tanaymetry/LeanPass/publish-pypi.yml?label=PyPI%20publish)
 ![Size](https://img.shields.io/badge/size-~8.5KB-lightgrey)
-![Real Downloads](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Terminay/LeanPass/main/badge.json)
-[![Stars](https://img.shields.io/github/stars/Terminay/LeanPass?style=social)](https://github.com/Terminay/LeanPass/stargazers)
+![Real Downloads](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/tanaymetry/LeanPass/main/badge.json)
+[![Stars](https://img.shields.io/github/stars/tanaymetry/LeanPass?style=social)](https://github.com/tanaymetry/LeanPass/stargazers)
 
 Leanpass is a lightweight, transparent NumPy-based autodiff library for small neural network experiments. It is designed to be easy to read, simple to inspect, and practical for learning how automatic differentiation works under the hood.
 
@@ -19,8 +19,8 @@ _Leanpass is indexed in the [awesome-machine-learning](https://github.com/joseph
 
 I am incredibly grateful to the early contributors helping me shape this project! Click on their profiles below to **follow them** and check out their work:
 
-<a href="https://github.com/Terminay/leanpass/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Terminay/leanpass" />
+<a href="https://github.com/tanaymetry/leanpass/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=tanaymetry/leanpass" />
 </a>
 
 <!-- CONTRIBUTORS-TABLE:START -->
@@ -31,7 +31,7 @@ _No external contributors yet — open a PR to be the first!_
 
 Made with [contrib.rocks](https://contrib.rocks).
 
-*Want to help out?* I am actively looking for fresh eyes to test features, fix bugs, or improve docs. Check out the open [Issues](https://github.com/Terminay/leanpass) or just open a PR.
+*Want to help out?* I am actively looking for fresh eyes to test features, fix bugs, or improve docs. Check out the open [Issues](https://github.com/tanaymetry/leanpass) or just open a PR.
 > [!NOTE]
 > If your profile picture isn't showing up yet, Contrib.Rocks can take a few days to update due to high traffic.
 
@@ -87,7 +87,7 @@ Full documentation is available at [**leanpass.vercel.app**](https://leanpass.ve
 To delve more into the development of leanpass, you could check out the *devin indexed* deepwiki docs.
 The deepwiki docs update *1 day later* of every release or update made to leanpass, note that.
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Terminay/leanpass)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/tanaymetry/leanpass)
 
 ## Quick start
 
@@ -147,14 +147,14 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) for detai
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=Terminay%2Fleanpass&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=tanaymetry%2Fleanpass&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=Terminay/leanpass&type=date&theme=dark&legend=top-left&sealed_token=fJJr1fCgBwIlSkOw9Bp_9bc9MkssvAAEXVRl4UOSqEW5yT80eFu6udpyDwky0B7yFSTDkhePBqlxOWrvImDSxj6GfEa1klFvjAIRvXc9KM3SGBoVv__Sbw" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=Terminay/leanpass&type=date&legend=top-left&sealed_token=fJJr1fCgBwIlSkOw9Bp_9bc9MkssvAAEXVRl4UOSqEW5yT80eFu6udpyDwky0B7yFSTDkhePBqlxOWrvImDSxj6GfEa1klFvjAIRvXc9KM3SGBoVv__Sbw" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=Terminay/leanpass&type=date&legend=top-left&sealed_token=fJJr1fCgBwIlSkOw9Bp_9bc9MkssvAAEXVRl4UOSqEW5yT80eFu6udpyDwky0B7yFSTDkhePBqlxOWrvImDSxj6GfEa1klFvjAIRvXc9KM3SGBoVv__Sbw" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=tanaymetry/leanpass&type=date&theme=dark&legend=top-left&sealed_token=fJJr1fCgBwIlSkOw9Bp_9bc9MkssvAAEXVRl4UOSqEW5yT80eFu6udpyDwky0B7yFSTDkhePBqlxOWrvImDSxj6GfEa1klFvjAIRvXc9KM3SGBoVv__Sbw" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=tanaymetry/leanpass&type=date&legend=top-left&sealed_token=fJJr1fCgBwIlSkOw9Bp_9bc9MkssvAAEXVRl4UOSqEW5yT80eFu6udpyDwky0B7yFSTDkhePBqlxOWrvImDSxj6GfEa1klFvjAIRvXc9KM3SGBoVv__Sbw" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=tanaymetry/leanpass&type=date&legend=top-left&sealed_token=fJJr1fCgBwIlSkOw9Bp_9bc9MkssvAAEXVRl4UOSqEW5yT80eFu6udpyDwky0B7yFSTDkhePBqlxOWrvImDSxj6GfEa1klFvjAIRvXc9KM3SGBoVv__Sbw" />
  </picture>
 </a>
 
 ## RepoVibes
 
-![RepoVibes](https://repovibes.vercel.app/api/hexagon/Terminay/leanpass.svg)
+![RepoVibes](https://repovibes.vercel.app/api/hexagon/tanaymetry/leanpass.svg)
