@@ -25,11 +25,7 @@ I am incredibly grateful to the early contributors helping me shape this project
 
 <!-- CONTRIBUTORS-TABLE:START -->
 
-| Contributor | Follow | First PR |
-| ----------- | ------ | -------- |
-| [eeshsaxena](https://github.com/eeshsaxena) | [Follow](https://github.com/eeshsaxena) | [#18](https://github.com/Terminay/leanpass/pull/18) |
-| [VedantMadane](https://github.com/VedantMadane) | [Follow](https://github.com/VedantMadane) | [#40](https://github.com/Terminay/leanpass/pull/40) |
-| [Chirudeva-Reddy](https://github.com/Chirudeva-Reddy) | [Follow](https://github.com/Chirudeva-Reddy) | [#56](https://github.com/Terminay/leanpass/pull/56) |
+_No external contributors yet — open a PR to be the first!_
 
 <!-- CONTRIBUTORS-TABLE:END -->
 
