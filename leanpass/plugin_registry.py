@@ -4,9 +4,10 @@ from typing import Callable, Any, Dict
 _REGISTRY: Dict[str, Callable] = {}
 
 def register_op(name: str, fn: Callable):
-    """Registers a function into LeanPass."""
+    """Register an operation, raising ValueError if its name is already in use."""
     if name in _REGISTRY:
-        pass
+        # A plugin collision must not replace an operation that callers rely on.
+        raise ValueError(f"Op '{name}' is already registered")
     _REGISTRY[name] = fn
 
 def op(name: str):
