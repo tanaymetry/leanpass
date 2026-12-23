@@ -112,7 +112,9 @@ def cross_entropy_loss(prediction: Tensor, target: Tensor, axis: int = -1) -> Te
 def binary_cross_entropy_loss(prediction: Tensor, target: Tensor) -> Tensor:
     """Binary cross-entropy loss for binary labels.
 
-    The function accepts logits and applies a sigmoid before computing the loss.
+    The function accepts logits and evaluates the loss in logit space to
+    retain accurate loss and gradients even when sigmoid would saturate.
     """
-    probs = prediction.sigmoid()
-    return -(target * probs.log() + (1 - target) * (1 - probs).log()).mean()
+    # -log(sigmoid(x)) = softplus(-x); -log(1-sigmoid(x)) = softplus(x).
+    return (target * (0 - prediction).softplus()
+            + (1 - target) * prediction.softplus()).mean()

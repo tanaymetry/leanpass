@@ -174,6 +174,19 @@ class Tensor:
         out._backward = _backward
         return out
 
+    def softplus(self):
+        """Compute log(1 + exp(x)) without overflowing for large logits."""
+        out = self._create_child(np.logaddexp(0.0, self.data), "softplus", (self,))
+
+        def _backward():
+            if self.requires_grad:
+                # sigmoid(x), expressed without forming exp(-x) for large negative x.
+                grad = np.exp(-np.logaddexp(0.0, -self.data))
+                self.grad += _sum_to_shape(out.grad * grad, self.data.shape)
+
+        out._backward = _backward
+        return out
+
     def softmax(self, axis=-1):
         """Compute softmax with numerical stability via max-subtraction and exponent clipping."""
         shifted = self.data - self.data.max(axis=axis, keepdims=True)
@@ -509,6 +522,8 @@ class Tensor:
                 exp_neg = np.exp(x[neg])
                 res[neg] = exp_neg / (1.0 + exp_neg)
                 values[node] = res
+            elif node._op == "softplus":
+                values[node] = np.logaddexp(0.0, values[node._prev[0]])
             elif node._op == "softmax":
                 x = values[node._prev[0]]
                 axis = node._meta.get("axis", -1)
@@ -642,6 +657,8 @@ class Tensor:
                 exp_neg = np.exp(x[neg])
                 res[neg] = exp_neg / (1.0 + exp_neg)
                 node.data = res
+            elif node._op == "softplus":
+                node.data = np.logaddexp(0.0, node._prev[0].data)
             elif node._op == "softmax":
                 x = list(node._prev)[0].data
                 axis = node._meta.get("axis", -1)
