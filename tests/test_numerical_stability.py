@@ -82,3 +82,51 @@ def test_eval_forward_stability():
     lg = y.log()
     assert not np.isnan(lg._eval_forward()).any()
     assert not np.isneginf(lg._eval_forward()).any()
+
+
+def test_binary_cross_entropy_extreme_wrong_logits():
+    from leanpass import nn
+
+    x = Tensor([-1000.0, 1000.0], requires_grad=True)
+    y = Tensor([1.0, 0.0])
+    loss = nn.binary_cross_entropy_loss(x, y)
+    assert loss.data.shape == ()
+    np.testing.assert_allclose(loss.data, 1000.0)
+    loss.backward()
+    np.testing.assert_allclose(x.grad, [-0.5, 0.5])
+
+
+def test_binary_cross_entropy_extreme_correct_logits():
+    from leanpass import nn
+
+    x = Tensor([-1000.0, 1000.0], requires_grad=True)
+    y = Tensor([0.0, 1.0])
+    loss = nn.binary_cross_entropy_loss(x, y)
+    np.testing.assert_allclose(loss.data, 0.0)
+    loss.backward()
+    np.testing.assert_allclose(x.grad, [0.0, 0.0])
+
+
+def test_binary_cross_entropy_soft_targets_and_broadcast_gradients():
+    from leanpass import nn
+
+    x = Tensor([[-3.0], [0.0], [4.0]], requires_grad=True)
+    y = Tensor([[0.0, 0.25, 1.0]], requires_grad=True)
+    loss = nn.binary_cross_entropy_loss(x, y)
+    expected = (y.data * np.logaddexp(0, -x.data)
+                + (1 - y.data) * np.logaddexp(0, x.data))
+    np.testing.assert_allclose(loss.data, expected.mean())
+    loss.backward()
+    expected_x = (1 / (1 + np.exp(-x.data)) - y.data).sum(axis=1, keepdims=True)
+    np.testing.assert_allclose(x.grad, expected_x / expected.size)
+    np.testing.assert_allclose(y.grad, np.full_like(y.data, -x.data.sum() / expected.size))
+
+
+def test_binary_cross_entropy_graph_forward_at_changed_logits():
+    from leanpass import nn
+
+    x = Tensor([1.0, -1.0], requires_grad=True)
+    y = Tensor([1.0, 0.0])
+    loss = nn.binary_cross_entropy_loss(x, y)
+    x.data[:] = [-1000.0, 1000.0]
+    np.testing.assert_allclose(loss._eval_forward(), 1000.0)
