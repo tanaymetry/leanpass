@@ -25,7 +25,10 @@ I am incredibly grateful to the early contributors helping me shape this project
 
 <!-- CONTRIBUTORS-TABLE:START -->
 
-_No external contributors yet — open a PR to be the first!_
+| Contributor | Follow | First PR |
+| ----------- | ------ | -------- |
+| [ywxy12138](https://github.com/ywxy12138) | [Follow](https://github.com/ywxy12138) | [#6](https://github.com/tanaymetry/leanpass/pull/6) |
+| [limeefun](https://github.com/limeefun) | [Follow](https://github.com/limeefun) | [#7](https://github.com/tanaymetry/leanpass/pull/7) |
 
 <!-- CONTRIBUTORS-TABLE:END -->
 
