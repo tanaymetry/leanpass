@@ -38,9 +38,10 @@ class SGD:
             param.data = param.data - self.lr * update
 
     def zero_grad(self):
-        """Zero out gradients so the next backward pass starts clean."""
+        """Reset existing gradients and leave missing gradients as None."""
         for param in self.params:
-            param.grad = np.zeros_like(param.data)
+            if param.grad is not None:
+                param.grad = np.zeros_like(param.data)
 
 
 class Adam:
@@ -75,6 +76,7 @@ class Adam:
             param.data = param.data - self.lr * m_hat / (np.sqrt(v_hat) + self.eps)
 
     def zero_grad(self):
-        """Zero out gradients for all tracked parameters."""
+        """Reset existing gradients and leave missing gradients as None."""
         for param in self.params:
-            param.grad = np.zeros_like(param.data)
+            if param.grad is not None:
+                param.grad = np.zeros_like(param.data)
