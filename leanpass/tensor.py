@@ -394,12 +394,6 @@ class Tensor:
         return "\n".join(lines)
 
     def backward(self, gradient=None):
-        if gradient is None:
-            gradient = np.ones_like(self.data)
-        if self.grad is None:
-            self.grad = np.zeros_like(self.data)
-        self.grad = self.grad + np.array(gradient, dtype=np.float64)
-
         topo = []
         visited = set()
 
@@ -413,8 +407,14 @@ class Tensor:
         build(self)
 
         for node in topo:
-            if node.requires_grad and node.grad is None:
+            if node.requires_grad and (node._prev or node.grad is None):
                 node.grad = np.zeros_like(node.data)
+
+        if gradient is None:
+            gradient = np.ones_like(self.data)
+        if self.grad is None:
+            self.grad = np.zeros_like(self.data)
+        self.grad = self.grad + np.array(gradient, dtype=np.float64)
 
         for node in reversed(topo):
             node._backward()

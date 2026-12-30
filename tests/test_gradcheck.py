@@ -91,3 +91,38 @@ def test_eval_forward_handles_reductions():
 
     y = Tensor([1.0, 2.0, 3.0], requires_grad=True)
     assert np.isclose((y * y).mean()._eval_forward(), 14.0 / 3.0)
+
+
+def test_backward_accumulates_gradients():
+    x = Tensor(2, requires_grad=True)
+    a = x * x
+    z = 3 * a
+
+    z.backward()
+    np.testing.assert_allclose(x.grad, 12)
+    np.testing.assert_allclose(a.grad, 3)
+    np.testing.assert_allclose(z.grad, 1)
+
+    z.backward()
+    np.testing.assert_allclose(x.grad, 24)
+    np.testing.assert_allclose(a.grad, 3)
+    np.testing.assert_allclose(z.grad, 1)
+
+    x = Tensor(2, requires_grad=True)
+    a = x * x
+    z = a + 2 * a
+
+    z.backward(2)
+    np.testing.assert_allclose(x.grad, 24)
+    np.testing.assert_allclose(a.grad, 6)
+    np.testing.assert_allclose(z.grad, 2)
+
+    z.backward(4)
+    np.testing.assert_allclose(x.grad, 72)
+    np.testing.assert_allclose(a.grad, 12)
+    np.testing.assert_allclose(z.grad, 4)
+
+    leaf = Tensor(2, requires_grad=True)
+    leaf.backward(2)
+    leaf.backward(3)
+    np.testing.assert_allclose(leaf.grad, 5)
